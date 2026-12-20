@@ -29,7 +29,10 @@ export function useCalls(me:string){
  async function getPeer(id:string):Promise<Profile>{const {data,error}=await sb.from('nexchat_profiles').select('id,username,display_name,bio,avatar_path').eq('id',id).single();if(error)throw error;return data as Profile}
  async function prepare(kind:Kind,token:number){
   if(!navigator.mediaDevices?.getUserMedia||typeof RTCPeerConnection==='undefined')throw Error('Camera/microphone or WebRTC is unavailable in this WebKit runtime. Check permissions and Linux multimedia packages.');
-  const stream=await navigator.mediaDevices.getUserMedia({audio:true,video:kind==='video'?{width:{ideal:640},height:{ideal:480}}:false});
+  const stream = await navigator.mediaDevices.getUserMedia({
+  audio: true,
+  video: kind === 'video'
+});
   if(token!==generation.current||!mounted.current){stream.getTracks().forEach(t=>t.stop());throw Error('Call cancelled')}
   streamRef.current=stream;setLocal(stream);
   const pc=new RTCPeerConnection({iceServers:iceServers()});pcRef.current=pc;
