@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+dist-ssr/
+target/
+src-tauri/target/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Editor settings
+.vscode/
+.idea/
+*.swp
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# NexChat backups
+.nexchat-v*-backup-*/
+src-backup-*/
+
+# Application installers
+*.AppImage
+*.deb
+*.rpm
+*.pkg.tar.zst
+
+# Private credentials
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Temporary files
+.cache/
+temp/
+tmp/
